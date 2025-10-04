@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment - HealthCare+</title>
+    <link rel="stylesheet" href="/static/health.css">
+</head>
+<body>
+
+<header>
+    <nav class="navbar">
+        <div class="logo">💖 HealthCare+</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About</a></li>
+            <li><a href="/doctors">Doctors</a></li>
+            <li><a href="/appointments" class="active">Appointments</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/symptom-checker">Symptom Checker</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero small">
+    <h1>Book an Appointment 📅</h1>
+</section>
+
+<section class="content">
+    <h2>Book Your Appointment</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+    
+<form action="/book-appointment" method="POST" class="appointment-form">
+    <label>Full Name:</label>
+    <input type="text" name="name" placeholder="Enter your name" required>
+    
+    <label>Email:</label>
+    <input type="email" name="email" placeholder="Enter your email" required>
+    
+    <label>Phone Number:</label>
+    <input type="tel" name="phone" placeholder="Enter your phone" required>
+    
+    <label>Doctor:</label>
+    
+    <select name="doctor" required>
+    <option value="">Select Doctor</option>
+    <option value="Dr. Sayali Sarphale - Cardiologist">Dr. Sayali Sarphale - Cardiologist</option>
+    <option value="Dr. Aira Pirmohamed - Neurologist">Dr. Aira Pirmohamed - Neurologist</option>
+    <option value="Dr. Parth Doshi - Orthopedic">Dr. Parth Doshi - Orthopedic</option>
+    <option value="Dr. Neha Patel - Pediatrician">Dr. Neha Patel - Pediatrician</option>
+    <option value="Dr. Rajesh Kumar - Dermatologist">Dr. Rajesh Kumar - Dermatologist</option>
+    <option value="Dr. Sneha Joshi - Gynecologist">Dr. Sneha Joshi - Gynecologist</option>
+    <option value="Dr. Amit Desai - Gastroenterologist">Dr. Amit Desai - Gastroenterologist</option>
+    <option value="Dr. Kavita Singh - Psychiatrist">Dr. Kavita Singh - Psychiatrist</option>
+    <option value="Dr. Varun Malhotra - ENT Specialist">Dr. Varun Malhotra - ENT Specialist</option>
+    <option value="Dr. Anjali Mehta - Ophthalmologist">Dr. Anjali Mehta - Ophthalmologist</option>
+    <option value="Dr. Rohit Sharma - Nephrologist">Dr. Rohit Sharma - Nephrologist</option>
+    <option value="Dr. Priya Reddy - Oncologist">Dr. Priya Reddy - Oncologist</option>
+    <option value="Dr. Sameer Khan - Pulmonologist">Dr. Sameer Khan - Pulmonologist</option>
+    <option value="Dr. Ravi Verma - General Physician">Dr. Ravi Verma - General Physician</option>
+</select>
+    
+    <label>Preferred Date:</label>
+    <input type="date" name="date" required>
+    
+    <label>Additional Message (Optional):</label>
+    <textarea name="message" placeholder="Any specific health concerns?" rows="3"></textarea>
+    
+    <button type="submit" class="btn">Book Appointment</button>
+</form>
+</section>
+
+<footer>
+    <p>&copy; 2025 HealthCare+ | Caring for You Always 💙</p>
+</footer>
+
+<script>
+    window.addEventListener('DOMContentLoaded', () => {
+        document.body.classList.add('fade-in');
+    });
+</script>
+
+</body>
+</html>

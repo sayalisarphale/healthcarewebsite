@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - HealthCare+</title>
+    <link rel="stylesheet" href="/static/health.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">💖 HealthCare+ Admin</div>
+            <ul class="nav-links">
+                <li><a href="/">View Website</a></li>
+                <li><a href="/admin" class="active">Appointments</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="content">
+        <h1>📋 Appointment Management</h1>
+        
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        {% if appointments %}
+        <div class="appointments-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Contact</th>
+                        <th>Doctor</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Booked On</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for appointment in appointments %}
+                    <tr>
+                        <td>{{ appointment.id }}</td>
+                        <td><strong>{{ appointment.name }}</strong></td>
+                        <td>
+                            <small>{{ appointment.email }}</small><br>
+                            <small>{{ appointment.phone }}</small>
+                        </td>
+                        <td>{{ appointment.doctor }}</td>
+                        <td>{{ appointment.date }}</td>
+                        <td>
+                            <span class="status-pending">
+                                {{ appointment.status }}
+                            </span>
+                        </td>
+                        <td>{{ appointment.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>
+                            <a href="/delete-appointment/{{ appointment.id }}" 
+                               class="btn btn-small btn-danger" 
+                               onclick="return confirm('Delete this appointment?')">
+                               Delete
+                            </a>
+                        </td>
+                    </tr>
+                    {% if appointment.message %}
+                    <tr>
+                        <td colspan="8" style="background: #f9f9f9;">
+                            <strong>Message:</strong> {{ appointment.message }}
+                        </td>
+                    </tr>
+                    {% endif %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="no-appointments">
+            <p>No appointments yet.</p>
+        </div>
+        {% endif %}
+        
+        <div class="stats">
+            <h3>📊 Statistics</h3>
+            <p>Total Appointments: <strong>{{ appointments|length }}</strong></p>
+        </div>
+    </section>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            document.body.classList.add('fade-in');
+        });
+    </script>
+</body>
+</html>

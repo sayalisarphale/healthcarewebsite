@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analysis Result - HealthCare+</title>
+    <link rel="stylesheet" href="/static/health.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">💖 HealthCare+ AI Results</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/symptom-checker">Check Again</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="content">
+        {% if analysis.emergency %}
+        <div class="emergency-alert">
+            🚨 URGENT: Please seek immediate medical attention!
+        </div>
+        {% endif %}
+        
+        <div class="analysis-result">
+            <h2>🤖 AI Analysis Results</h2>
+            
+            <div class="result-card">
+                <h3>📋 Symptoms Analyzed:</h3>
+                <p>{{ analysis.symptoms }}</p>
+            </div>
+            
+            <div class="result-card">
+                <h3>🩺 Possible Conditions:</h3>
+                {% if analysis.conditions %}
+                <ul>
+                    {% for condition in analysis.conditions %}
+                    <li>{{ condition }}</li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p>No specific conditions identified. Please consult a doctor.</p>
+                {% endif %}
+            </div>
+            
+            <div class="result-card recommended">
+                <h3>👨‍⚕️ Recommended Specialist:</h3>
+                <p class="doctor-suggestion">{{ analysis.recommended_doctor }}</p>
+                <a href="/appointments" class="btn">Book Appointment with {{ analysis.recommended_doctor }}</a>
+            </div>
+            
+            <div class="next-steps">
+                <h3>📝 Next Steps:</h3>
+                <ul>
+                    <li>Consult with our {{ analysis.recommended_doctor }}</li>
+                    <li>Monitor your symptoms</li>
+                    <li>Seek emergency care if symptoms worsen</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

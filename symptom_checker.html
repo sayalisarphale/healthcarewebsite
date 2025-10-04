@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Symptom Checker - HealthCare+</title>
+    <link rel="stylesheet" href="/static/health.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <div class="logo">💖 HealthCare+ AI Assistant</div>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/symptom-checker" class="active">Symptom Checker</a></li>
+                <li><a href="/appointments">Book Appointment</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero small">
+        <h1>🤖 AI Symptom Checker</h1>
+        <p>Describe your symptoms and get instant guidance</p>
+    </section>
+
+    <section class="content">
+        <div class="ai-assistant">
+            <div class="ai-header">
+                <h2>🩺 Describe Your Symptoms</h2>
+                <p>Our AI will analyze and suggest the best course of action</p>
+            </div>
+            
+            <form action="/analyze-symptoms" method="POST" class="symptom-form">
+                <div class="form-group">
+                    <label>Your Age:</label>
+                    <input type="number" name="age" min="1" max="120" required>
+                </div>
+                
+                <div class="form-group">
+                    <label>Gender:</label>
+                    <select name="gender" required>
+                        <option value="">Select</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label>Describe Your Symptoms:</label>
+                    <textarea name="symptoms" placeholder="Example: I have headache, fever, and body pain since yesterday..." rows="5" required></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-ai">
+                    🔍 Analyze Symptoms
+                </button>
+            </form>
+            
+            <div class="disclaimer">
+                <p><small>⚠️ Disclaimer: This is an AI assistant for guidance only. Always consult a real doctor for medical diagnosis.</small></p>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
